@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "properties": "Properties",
+    "about": "About",
+    "markets": "Markets",
+    "contact": "Contact",
+    "whatsapp": "WhatsApp"
+  },
+  "hero": {
+    "eyebrow": "Djerba · Tunisia · Mediterranean",
+    "tagline1": "Villas & pools",
+    "tagline2": "under the Djerba sun",
+    "sub": "Dive into the Djerban art of living — private pool villas, sea-view apartments and premium stays.",
+    "btn1": "See villas",
+    "btn2": "Talk to an agent",
+    "live": "Online · Quick reply",
+    "sun": "☀️ 32°C · Djerba",
+    "flags": "Clients from around the world"
+  },
+  "stats": {
+    "biens": "Verified properties",
+    "satisfaction": "Satisfaction",
+    "reponse": "WA Response"
+  },
+  "search": {
+    "zone": "Zone",
+    "allDjerba": "All Djerba",
+    "budget": "Max budget",
+    "indifferent": "Any",
+    "pool": "Pool",
+    "yes": "Yes",
+    "no": "No",
+    "btn": "Search",
+    "tabs": {
+      "vac": "🏊 Vacation",
+      "long": "🏠 Long stay",
+      "com": "🏢 Commercial"
+    }
+  },
+  "listings": {
+    "eyebrow": "Curated selection",
+    "title": "Our exclusive",
+    "titleEm": "properties",
+    "seeAll": "See all →",
+    "from": "from",
+    "book": "Book",
+    "night": "/night",
+    "month": "/month"
+  },
+  "pillars": {
+    "p1title": "100% Verified",
+    "p1desc": "Physical visits, real photos — zero bad surprises.",
+    "p2title": "Mediterranean",
+    "p2desc": "Trilingual FR · EN · AR service across the region.",
+    "p3title": "3 min on WA",
+    "p3desc": "Available 7 days. A real person replies."
+  },
+  "cta": {
+    "eyebrow": "7 days/week · Response < 3 min",
+    "title1": "Your dream stay",
+    "title2": "in Djerba awaits.",
+    "sub": "Pool villa, sea-view apartment or long stay — let's find your perfect property.",
+    "wa": "💬 WhatsApp now",
+    "form": "By form →"
+  },
+  "footer": {
+    "desc": "Villa, apartment and commercial space rentals in Djerba. Premium service for the Mediterranean.",
+    "biens": "Properties",
+    "contact": "Contact",
+    "rights": "© 2025 Ben Salah Services. All rights reserved.",
+    "links": {
+      "villas": "Villas & Houses",
+      "appts": "Apartments",
+      "long": "Long stay",
+      "com": "Commercial spaces"
+    }
+  },
+  "biens": {
+    "title": "All our properties",
+    "sub": "available properties",
+    "filters": "Filters",
+    "reset": "Reset",
+    "noResult": "No properties found",
+    "noResultSub": "Try different filters",
+    "beds": "bd.",
+    "seaView": "Sea view",
+    "wifi": "WiFi",
+    "pool": "Pool",
+    "garden": "Garden",
+    "parking": "Parking",
+    "ac": "A/C",
+    "furnished": "Furnished",
+    "pets": "Pets"
+  },
+  "detail": {
+    "back": "← Back",
+    "reserve": "Book this property",
+    "contact": "Contact via WA",
+    "description": "Description",
+    "features": "Amenities",
+    "videos": "Videos",
+    "location": "Location",
+    "share": "Share"
+  },
+  "reservation": {
+    "title": "Booking request",
+    "subtitle": "Fill this form — Ben Salah will contact you within 3 min",
+    "nom": "Last name *",
+    "prenom": "First name *",
+    "email": "Email *",
+    "telephone": "Phone *",
+    "pays": "Country",
+    "arrivee": "Arrival date",
+    "depart": "Departure date",
+    "personnes": "Number of guests",
+    "message": "Message (optional)",
+    "submit": "Send request",
+    "sending": "Sending...",
+    "success": "✅ Request sent! We'll contact you very soon.",
+    "error": "An error occurred. Please try again."
+  },
+  "contact": {
+    "eyebrow": "Contact us",
+    "title": "We're here",
+    "titleEm": "for you",
+    "sub": "A question, a visit request or information? Our team replies in under 3 minutes.",
+    "nom": "Full name *",
+    "email": "Email *",
+    "telephone": "Phone",
+    "pays": "Country",
+    "sujet": "Subject",
+    "message": "Message *",
+    "submit": "Send",
+    "sending": "Sending...",
+    "success": "✅ Message sent! We'll reply very soon.",
+    "error": "An error occurred. Please try again.",
+    "wa": "💬 Direct WhatsApp",
+    "mail": "info@bensalahimmo.tn",
+    "address": "Djerba, Tunisia",
+    "hours": "Open 7 days"
+  }
+}

@@ -1,0 +1,371 @@
+<app-navbar></app-navbar>
+
+<!-- Loading -->
+<div *ngIf="loading" class="bd-loading">
+  <div class="bd-spin"></div>
+</div>
+
+<!-- Not found -->
+<div *ngIf="!loading && !bien" class="bd-empty">
+  <span>🏠</span>
+  <h2>Bien introuvable</h2>
+  <a routerLink="/biens">← Retour aux biens</a>
+</div>
+
+<ng-container *ngIf="!loading && bien">
+
+  <!-- ══ HEADER ══ -->
+  <div class="bd-header">
+    <div class="bd-header__inner">
+
+      <a routerLink="/biens" class="bd-back">
+        ← {{ 'detail.back' | translate }}
+      </a>
+
+      <div class="bd-header__badges">
+        <span *ngIf="bien.featured" class="bd-badge bd-badge--gold">🔥 Featured</span>
+        <span class="bd-badge" [style.background]="getTypeColor(bien.typeLocation)">
+          {{ bien.typeLocation }}
+        </span>
+        <span *ngIf="bien.piscine" class="bd-badge bd-badge--pool">🏊 Piscine</span>
+        <span *ngIf="bien.vueMer" class="bd-badge bd-badge--sea">🌊 Vue mer</span>
+      </div>
+
+      <h1 class="bd-header__title">{{ bien.titre }}</h1>
+
+      <div class="bd-header__sub">
+        <span>📍 {{ bien.zone }}, Djerba</span>
+        <span *ngIf="bien.rating" class="bd-header__rating">
+          ⭐ {{ bien.rating }}
+          <small *ngIf="bien.nombreAvis">({{ bien.nombreAvis }} avis)</small>
+        </span>
+      </div>
+
+      <div class="bd-header__bottom">
+        <div class="bd-header__price">
+          <span class="bd-header__price-n">{{ bien.prix }} TND</span>
+          <span class="bd-header__price-u">{{ getUnit(bien.typeLocation) }}</span>
+        </div>
+        <div class="bd-header__actions">
+          <app-favori-btn [bienId]="bien.id"></app-favori-btn>
+          <app-share-btn
+            [titre]="bien.titre"
+            [prix]="bien.prix.toString()"
+            [bienId]="bien.id">
+          </app-share-btn>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ GALERIE ══ -->
+  <div class="bd-gallery" *ngIf="bien.images && bien.images.length > 0">
+
+    <div class="bd-gallery__main" (click)="openLightbox(activeImg)">
+      <img [src]="bien.images[activeImg]" [alt]="bien.titre">
+      <div class="bd-gallery__counter">
+        📷 {{ activeImg + 1 }} / {{ bien.images.length }}
+        <span class="bd-gallery__zoom">🔍 Agrandir</span>
+      </div>
+      <button class="bd-gallery__nav bd-prev"
+              *ngIf="bien.images.length > 1"
+              (click)="$event.stopPropagation(); prevImg()">‹</button>
+      <button class="bd-gallery__nav bd-next"
+              *ngIf="bien.images.length > 1"
+              (click)="$event.stopPropagation(); nextImg()">›</button>
+    </div>
+
+    <div class="bd-gallery__strip" *ngIf="bien.images.length > 1">
+      <div *ngFor="let img of bien.images; let i = index"
+           class="bd-gallery__thumb"
+           [class.on]="activeImg === i"
+           (click)="setImg(i)">
+        <img [src]="img" [alt]="'Photo ' + (i+1)">
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Pas de photo -->
+  <div class="bd-nophoto" *ngIf="!bien.images || bien.images.length === 0">
+    <span>🏠</span><p>Aucune photo</p>
+  </div>
+
+  <!-- ══ BODY ══ -->
+  <div class="bd-body">
+    <div class="bd-body__grid">
+
+      <!-- COLONNE GAUCHE -->
+      <div class="bd-left">
+
+        <!-- VIDÉOS -->
+        <div class="bd-card" *ngIf="bien.videoUrls && bien.videoUrls.length > 0">
+          <h2 class="bd-card__title">🎬 {{ 'detail.videos' | translate }}</h2>
+          <div class="bd-videos">
+            <div *ngFor="let v of bien.videoUrls; let i = index"
+                 class="bd-video">
+              <div class="bd-video__thumb"
+                   *ngIf="!openedVideos[i]"
+                   (click)="openVideo(i)">
+                <img [src]="getYtThumb(v)" alt="Vidéo" loading="lazy">
+                <div class="bd-video__overlay">
+                  <div class="bd-play">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                  <span>Regarder</span>
+                </div>
+              </div>
+              <div class="bd-video__iframe" *ngIf="openedVideos[i]">
+                <iframe [src]="getYtEmbed(v)"
+                        frameborder="0"
+                        allow="autoplay; encrypted-media"
+                        allowfullscreen>
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="bd-stats">
+          <div class="bd-stat" *ngIf="bien.chambres">
+            <span>🛏</span>
+            <strong>{{ bien.chambres }}</strong>
+            <small>Chambres</small>
+          </div>
+          <div class="bd-stat" *ngIf="bien.sallesDeBain">
+            <span>🚿</span>
+            <strong>{{ bien.sallesDeBain }}</strong>
+            <small>Bains</small>
+          </div>
+          <div class="bd-stat" *ngIf="bien.surface">
+            <span>📐</span>
+            <strong>{{ bien.surface }}</strong>
+            <small>m²</small>
+          </div>
+          <div class="bd-stat" *ngIf="bien.piscine">
+            <span>🏊</span>
+            <strong>Oui</strong>
+            <small>Piscine</small>
+          </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="bd-card" *ngIf="bien.description">
+          <h2 class="bd-card__title">{{ 'detail.description' | translate }}</h2>
+          <p class="bd-card__text">{{ bien.description }}</p>
+        </div>
+
+        <!-- ÉQUIPEMENTS -->
+        <div class="bd-card">
+          <h2 class="bd-card__title">{{ 'detail.features' | translate }}</h2>
+          <div class="bd-features">
+            <div class="bd-feat" *ngFor="let f of getFeatures()">
+              <span>{{ f.ico }}</span>
+              <span>{{ f.lbl }}</span>
+            </div>
+          </div>
+        </div>
+<!-- CALENDRIER DISPONIBILITÉ -->
+<div class="bd-card" *ngIf="bien.typeLocation === 'VACANCES'">
+  <h2 class="bd-card__title">📅 Disponibilités</h2>
+
+  <div class="cal">
+    <!-- Navigation -->
+    <div class="cal__nav">
+      <button (click)="prevMonth()">‹</button>
+      <span>{{ getMonthName() }}</span>
+      <button (click)="nextMonth()">›</button>
+    </div>
+
+    <!-- Jours de la semaine -->
+    <div class="cal__weekdays">
+      <div *ngFor="let j of ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam']">{{ j }}</div>
+    </div>
+
+    <!-- Grille -->
+    <div class="cal__grid">
+      <div *ngFor="let d of getDaysInMonth()"
+           class="cal__day"
+           [class.empty]="!d.date.getTime()"
+           [class.reserved]="d.reserved"
+           [class.past]="isPast(d.date) && d.date.getTime()">
+        <span *ngIf="d.date.getTime()">{{ d.date.getDate() }}</span>
+      </div>
+    </div>
+
+    <!-- Légende -->
+    <div class="cal__legend">
+      <div class="cal__legend-item">
+        <span class="cal__dot cal__dot--free"></span> Disponible
+      </div>
+      <div class="cal__legend-item">
+        <span class="cal__dot cal__dot--reserved"></span> Réservé
+      </div>
+      <div class="cal__legend-item">
+        <span class="cal__dot cal__dot--past"></span> Passé
+      </div>
+    </div>
+  </div>
+</div>
+      </div>
+
+      <!-- COLONNE DROITE -->
+      <div class="bd-right">
+        <div class="bd-rcard">
+
+          <div class="bd-rcard__header">
+            <div class="bd-rcard__price">
+              <span class="bd-rcard__price-n">{{ bien.prix }} TND</span>
+              <span class="bd-rcard__price-u">{{ getUnit(bien.typeLocation) }}</span>
+            </div>
+            <div class="bd-rcard__hint">✅ Prix affiché = prix final</div>
+          </div>
+
+          <div *ngIf="success" class="bd-success">
+            ✅ {{ 'reservation.success' | translate }}
+          </div>
+
+          <div *ngIf="error" class="bd-error">
+            ⚠️ {{ 'reservation.error' | translate }}
+          </div>
+
+          <div *ngIf="!success" class="bd-form">
+            <h3>{{ 'reservation.title' | translate }}</h3>
+            <p>{{ 'reservation.subtitle' | translate }}</p>
+
+            <div class="bd-row">
+              <div class="bd-field">
+                <label>{{ 'reservation.nom' | translate }}</label>
+                <input type="text" [(ngModel)]="form.clientNom"
+                       [class.err]="sub && !form.clientNom"
+                       placeholder="Nom">
+              </div>
+              <div class="bd-field">
+                <label>{{ 'reservation.prenom' | translate }}</label>
+                <input type="text" [(ngModel)]="form.clientPrenom"
+                       [class.err]="sub && !form.clientPrenom"
+                       placeholder="Prénom">
+              </div>
+            </div>
+
+            <div class="bd-field">
+              <label>{{ 'reservation.email' | translate }}</label>
+              <input type="email" [(ngModel)]="form.clientEmail"
+                     [class.err]="sub && !form.clientEmail"
+                     placeholder="email@exemple.com">
+            </div>
+
+            <div class="bd-row">
+              <div class="bd-field">
+                <label>{{ 'reservation.telephone' | translate }}</label>
+                <input type="tel" [(ngModel)]="form.clientTelephone"
+                       [class.err]="sub && !form.clientTelephone"
+                       placeholder="+216 XX XXX XXX">
+              </div>
+              <div class="bd-field">
+                <label>{{ 'reservation.pays' | translate }}</label>
+                <select [(ngModel)]="form.clientPays">
+                  <option value="">--</option>
+                  <option value="Tunisie">🇹🇳 Tunisie</option>
+                  <option value="Libye">🇱🇾 Libye</option>
+                  <option value="Algérie">🇩🇿 Algérie</option>
+                  <option value="France">🇫🇷 France</option>
+                  <option value="Autre">🌍 Autre</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bd-row" *ngIf="bien.typeLocation === 'VACANCES'">
+              <div class="bd-field">
+                <label>{{ 'reservation.arrivee' | translate }}</label>
+                <input type="date" [(ngModel)]="form.dateArrivee">
+              </div>
+              <div class="bd-field">
+                <label>{{ 'reservation.depart' | translate }}</label>
+                <input type="date" [(ngModel)]="form.dateDepart">
+              </div>
+            </div>
+
+            <div class="bd-field" *ngIf="bien.typeLocation === 'VACANCES'">
+              <label>{{ 'reservation.personnes' | translate }}</label>
+              <select [(ngModel)]="form.nombrePersonnes">
+                <option [value]="1">1</option>
+                <option [value]="2">2</option>
+                <option [value]="3">3</option>
+                <option [value]="4">4</option>
+                <option [value]="6">5–6</option>
+                <option [value]="8">7+</option>
+              </select>
+            </div>
+
+            <div class="bd-field">
+              <label>{{ 'reservation.message' | translate }}</label>
+              <textarea [(ngModel)]="form.clientMessage"
+                        rows="3"
+                        placeholder="Questions..."></textarea>
+            </div>
+
+            <button class="bd-submit" (click)="submit()" [disabled]="sending">
+              <span *ngIf="sending" class="bd-spin-sm"></span>
+              {{ sending
+                ? ('reservation.sending' | translate)
+                : ('reservation.submit' | translate) }}
+            </button>
+
+            <a [href]="getWA()" target="_blank" class="bd-wa">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              {{ 'detail.contact' | translate }}
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ LIGHTBOX ══ -->
+  <div class="lb" *ngIf="lightboxOpen" (click)="closeLightbox()">
+    <div class="lb__box" (click)="$event.stopPropagation()">
+
+      <button class="lb__close" (click)="closeLightbox()">✕</button>
+
+      <button class="lb__nav lb__prev"
+              *ngIf="bien.images && bien.images.length > 1"
+              (click)="lbPrev()">‹</button>
+
+      <div class="lb__img">
+        <img *ngIf="bien.images && bien.images.length > 0"
+             [src]="bien.images[lbIndex]"
+             [alt]="bien.titre">
+      </div>
+
+      <button class="lb__nav lb__next"
+              *ngIf="bien.images && bien.images.length > 1"
+              (click)="lbNext()">›</button>
+
+      <div class="lb__counter">
+       
+        {{ lbIndex + 1 }} / {{ bien!.images!.length }}
+      </div>
+
+      <div class="lb__strip">
+        <img *ngFor="let img of bien.images; let i = index"
+             [src]="img" [alt]="'Photo ' + (i+1)"
+             [class.on]="lbIndex === i"
+             (click)="lbIndex = i; cdr.detectChanges()">
+      </div>
+
+    </div>
+  </div>
+
+</ng-container>
+
+<app-footer></app-footer>
+<app-wa-fab></app-wa-fab>

@@ -1,1 +1,120 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --sky:    #0b3d52;
+  --sky2:   #0d4f69;
+  --pool:   #1a7fa0;
+  --pool2:  #2da0c8;
+  --aqua:   #5bc8e8;
+  --sun:    #e8a830;
+  --sun2:   #f0bc55;
+  --sand:   #f5ede0;
+  --sand2:  #eddcc8;
+  --sand3:  #d9c5a8;
+  --white:  #fdfaf5;
+  --ink:    #0c1f28;
+  --mist:   #5a7a89;
+  --border: rgba(12,31,40,0.09);
+  --r:      6px;
+  --rl:     16px;
+  --f-ser:  'Playfair Display', serif;
+  --f-bd:   'Plus Jakarta Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--f-bd);
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--sand); }
+::-webkit-scrollbar-thumb { background: var(--pool); border-radius: 3px; }
+
+.f-ser { font-family: var(--f-ser); }
+.text-pool { color: var(--pool); }
+.text-sun  { color: var(--sun); }
+.text-mist { color: var(--mist); }
+.bg-sand   { background: var(--sand); }
+.bg-sky    { background: var(--sky); }
+
+.btn-pool {
+  background: linear-gradient(135deg, var(--pool), var(--sky));
+  color: #fff;
+  border: none;
+  border-radius: var(--r);
+  font-weight: 700;
+  transition: all .25s;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,127,160,.4);
+    color: #fff;
+  }
+}
+
+.btn-wa {
+  background: #25d366;
+  color: #fff;
+  border: none;
+  border-radius: var(--r);
+  font-weight: 700;
+  transition: all .2s;
+  &:hover {
+    background: #1eba57;
+    transform: translateY(-2px);
+    color: #fff;
+  }
+}
+
+.card-bien {
+  border-radius: var(--rl);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all .3s ease;
+  background: var(--white);
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(12,31,40,.16);
+    border-color: transparent;
+  }
+}
+
+.badge-pool { background: var(--pool); color: #fff; }
+.badge-sun  { background: var(--sun);  color: #fff; }
+.badge-sky  { background: var(--sky);  color: #fff; }
+
+.section-eyebrow {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--pool);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  &::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: currentColor;
+  }
+}
+
+.section-title {
+  font-family: var(--f-ser);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  color: var(--ink);
+  line-height: 1.1;
+  font-weight: 400;
+  em { font-style: italic; color: var(--pool); }
+}
+
+.ao {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s ease;
+  &.vis { opacity: 1; transform: none; }
+}

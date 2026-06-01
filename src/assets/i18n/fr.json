@@ -1,0 +1,142 @@
+{
+  "nav": {
+    "properties": "Propriétés",
+    "about": "À propos",
+    "markets": "Marchés",
+    "contact": "Contact",
+    "whatsapp": "WhatsApp"
+  },
+  "hero": {
+    "eyebrow": "Djerba · Tunisie · Méditerranée",
+    "tagline1": "Villas & piscines",
+    "tagline2": "sous le soleil de Djerba",
+    "sub": "Plongez dans l'art de vivre djerbien — villas privées avec piscine, appartements vue mer et séjours haut de gamme.",
+    "btn1": "Voir les villas",
+    "btn2": "Parler à un agent",
+    "live": "En ligne · Réponse rapide",
+    "sun": "☀️ 32°C · Djerba",
+    "flags": "Des clients du monde entier"
+  },
+  "stats": {
+    "biens": "Biens vérifiés",
+    "satisfaction": "Satisfaction",
+    "reponse": "Réponse WA"
+  },
+  "search": {
+    "zone": "Zone",
+    "allDjerba": "Toute Djerba",
+    "budget": "Budget max",
+    "indifferent": "Indifférent",
+    "pool": "Piscine",
+    "yes": "Oui",
+    "no": "Non",
+    "btn": "Rechercher",
+    "tabs": {
+      "vac": "🏊 Vacances",
+      "long": "🏠 Long séjour",
+      "com": "🏢 Commercial"
+    }
+  },
+  "listings": {
+    "eyebrow": "Sélection curatée",
+    "title": "Nos biens",
+    "titleEm": "exclusifs",
+    "seeAll": "Voir tout →",
+    "from": "à partir de",
+    "book": "Réserver",
+    "night": "/nuit",
+    "month": "/mois"
+  },
+  "pillars": {
+    "p1title": "100% Vérifié",
+    "p1desc": "Visites physiques, photos réelles — zéro mauvaise surprise.",
+    "p2title": "Méditerranée",
+    "p2desc": "Service trilingue FR · EN · AR pour toute la région.",
+    "p3title": "3 min sur WA",
+    "p3desc": "Disponibles 7j/7. Une vraie personne vous répond."
+  },
+  "cta": {
+    "eyebrow": "7j/7 · Réponse en moins de 3 min",
+    "title1": "Un séjour de rêve",
+    "title2": "à Djerba vous attend.",
+    "sub": "Villa piscine, appartement vue mer ou long séjour — trouvons ensemble votre bien idéal.",
+    "wa": "💬 WhatsApp maintenant",
+    "form": "Par formulaire →"
+  },
+  "footer": {
+    "desc": "Location de villas, appartements et locaux à Djerba. Service premium pour toute la Méditerranée.",
+    "biens": "Biens",
+    "contact": "Contact",
+    "rights": "© 2025 Ben Salah Services. Tous droits réservés.",
+    "links": {
+      "villas": "Villas & Maisons",
+      "appts": "Appartements",
+      "long": "Long séjour",
+      "com": "Locaux commerciaux"
+    }
+  },
+  "biens": {
+    "title": "Toutes nos propriétés",
+    "sub": "biens disponibles",
+    "filters": "Filtres",
+    "reset": "Réinitialiser",
+    "noResult": "Aucun bien trouvé",
+    "noResultSub": "Essayez d'autres filtres",
+    "beds": "ch.",
+    "seaView": "Vue mer",
+    "wifi": "WiFi",
+    "pool": "Piscine",
+    "garden": "Jardin",
+    "parking": "Parking",
+    "ac": "Clim",
+    "furnished": "Meublé",
+    "pets": "Animaux"
+  },
+  "detail": {
+    "back": "← Retour",
+    "reserve": "Réserver ce bien",
+    "contact": "Contacter par WA",
+    "description": "Description",
+    "features": "Équipements",
+    "videos": "Vidéos",
+    "location": "Localisation",
+    "share": "Partager"
+  },
+  "reservation": {
+    "title": "Demande de réservation",
+    "subtitle": "Remplissez ce formulaire — Ben Salah vous contactera sous 3 min",
+    "nom": "Nom *",
+    "prenom": "Prénom *",
+    "email": "Email *",
+    "telephone": "Téléphone *",
+    "pays": "Pays",
+    "arrivee": "Date d'arrivée",
+    "depart": "Date de départ",
+    "personnes": "Nombre de personnes",
+    "message": "Message (optionnel)",
+    "submit": "Envoyer la demande",
+    "sending": "Envoi...",
+    "success": "✅ Demande envoyée ! Nous vous contactons très vite.",
+    "error": "Une erreur est survenue. Réessayez."
+  },
+  "contact": {
+    "eyebrow": "Contactez-nous",
+    "title": "On est là",
+    "titleEm": "pour vous",
+    "sub": "Une question, une demande de visite ou un renseignement ? Notre équipe répond en moins de 3 minutes.",
+    "nom": "Nom complet *",
+    "email": "Email *",
+    "telephone": "Téléphone",
+    "pays": "Pays",
+    "sujet": "Sujet",
+    "message": "Message *",
+    "submit": "Envoyer",
+    "sending": "Envoi...",
+    "success": "✅ Message envoyé ! Nous vous répondons très vite.",
+    "error": "Une erreur est survenue. Réessayez.",
+    "wa": "💬 WhatsApp direct",
+    "mail": "info@bensalahimmo.tn",
+    "address": "Djerba, Tunisie",
+    "hours": "Ouvert 7j/7"
+  }
+}

@@ -1,0 +1,272 @@
+<section class="hero" id="top">
+
+    <!-- Slideshow BG -->
+    <div class="hero__slides">
+      <div *ngFor="let s of slides; let i = index"
+           class="hero__slide"
+           [class.active]="activeSlide === i"
+           [style.background-image]="'url(' + s + ')'">
+      </div>
+    </div>
+    <div class="hero__overlay"></div>
+
+    <!-- Slide indicators -->
+    <div class="hero__dots">
+      <button *ngFor="let s of slides; let i = index"
+              [class.active]="activeSlide === i"
+              (click)="goSlide(i)"
+              class="hero__dot">
+      </button>
+    </div>
+
+    <!-- Top badges — redesign épuré -->
+    <div class="hero__top-bar">
+      <div class="hero__live">
+        <span class="hero__live-dot"></span>
+        <span>{{ 'hero.live' | translate }}</span>
+      </div>
+      <div class="hero__sun">☀️ 32°C · Djerba</div>
+    </div>
+
+    <!-- Content -->
+    <div class="hero__content">
+
+      <div class="hero__eyebrow">
+        {{ 'hero.eyebrow' | translate }}
+      </div>
+
+      <h1 class="hero__title">
+        {{ 'hero.tagline1' | translate }}<br>
+        <em>{{ 'hero.tagline2' | translate }}</em>
+      </h1>
+
+      <p class="hero__sub">{{ 'hero.sub' | translate }}</p>
+
+      <!-- Stats -->
+      <div class="hero__stats">
+        <div class="hero__stat" *ngFor="let s of stats">
+          <div class="hero__stat-n">{{ s.val }}</div>
+          <div class="hero__stat-l">{{ s.lbl | translate }}</div>
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="hero__btns">
+        <button class="hero__btn-cta" (click)="scrollToSearch()">
+          🏊 {{ 'hero.btn1' | translate }}
+        </button>
+        <a href="https://wa.me/21600000000" target="_blank"
+           class="hero__btn-outline">
+          {{ 'hero.btn2' | translate }} →
+        </a>
+      </div>
+
+     <!-- Flags -->
+<div class="hero__flags">
+  <img src="https://flagcdn.com/w40/tn.png" width="28" alt="TN" title="Tunisie">
+  <img src="https://flagcdn.com/w40/ly.png" width="28" alt="LY" title="Libye">
+  <img src="https://flagcdn.com/w40/dz.png" width="28" alt="DZ" title="Algérie">
+  <img src="https://flagcdn.com/w40/fr.png" width="28" alt="FR" title="France">
+  <img src="https://flagcdn.com/w40/it.png" width="28" alt="IT" title="Italie">
+  <img src="https://flagcdn.com/w40/de.png" width="28" alt="DE" title="Allemagne">
+  <img src="https://flagcdn.com/w40/eu.png" width="28" alt="EU" title="Europe">
+  <span class="hero__flags-txt">{{ 'hero.flags' | translate }}</span>
+</div>
+
+    </div>
+
+    <!-- Mini cards desktop — RTL aware -->
+    <div class="hero__panels" *ngIf="featured.length > 0" [class.rtl]="isRtl">
+      <div class="hero__panel" *ngFor="let b of featured.slice(0,2)"
+           [routerLink]="['/biens', b.id]">
+        <div class="hero__panel-img">
+          <img *ngIf="b.images && b.images.length > 0"
+               [src]="b.images[0]" [alt]="b.titre">
+          <div *ngIf="!b.images || b.images.length === 0"
+               class="hero__panel-placeholder">🏠</div>
+        </div>
+        <div class="hero__panel-body">
+          <div class="hero__panel-tag">⭐ Featured</div>
+          <div class="hero__panel-name">{{ b.titre }}</div>
+          <div class="hero__panel-loc">📍 {{ b.zone }}</div>
+        </div>
+        <div class="hero__panel-price">
+          {{ b.prix }}<span> TND</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave -->
+    <div class="hero__wave">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none"
+           xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,20 1440,40
+                 L1440,80 L0,80 Z" fill="#fdfaf5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- SEARCH BAR -->
+  <div class="searchbar" id="search-section">
+    <div class="searchbar__inner">
+
+      <!-- Tabs -->
+      <div class="searchbar__tabs">
+        <button *ngFor="let t of tabs"
+                [class.active]="activeTab === t.key"
+                (click)="onTabChange(t.key)"
+                class="searchbar__tab">
+          {{ t.label | translate }}
+          <span class="searchbar__tab-count">{{ t.count }}</span>
+        </button>
+      </div>
+
+      <!-- Fields -->
+      <div class="searchbar__fields">
+        <div class="searchbar__field">
+          <label>📍 {{ 'search.zone' | translate }}</label>
+          <select [(ngModel)]="filters.zone">
+            <option value="">{{ 'search.allDjerba' | translate }}</option>
+            <option value="Houmt Souk">Houmt Souk</option>
+            <option value="Midoun">Midoun</option>
+            <option value="Sidi Mahres">Sidi Mahres</option>
+            <option value="Aghir">Aghir</option>
+          </select>
+        </div>
+
+        <div class="searchbar__field" *ngIf="activeTab === 'vac'">
+          <label>🏠 Type</label>
+          <select [(ngModel)]="filters.typeBien">
+            <option value="">Tous</option>
+            <option value="VILLA">🏊 Villa</option>
+            <option value="APPARTEMENT">🌊 Appartement</option>
+            <option value="DAR">🏺 Dar</option>
+            <option value="STUDIO">🛋 Studio</option>
+          </select>
+        </div>
+
+        <div class="searchbar__field" *ngIf="activeTab === 'long'">
+          <label>🏠 Type</label>
+          <select [(ngModel)]="filters.typeBien">
+            <option value="">Tous</option>
+            <option value="APPARTEMENT">Appartement</option>
+            <option value="VILLA">Villa</option>
+            <option value="STUDIO">Studio</option>
+          </select>
+        </div>
+
+        <div class="searchbar__field" *ngIf="activeTab === 'com'">
+          <label>🏢 Type</label>
+          <select [(ngModel)]="filters.typeBien">
+            <option value="">Tous</option>
+            <option value="LOCAL_COMMERCIAL">Local</option>
+            <option value="GARAGE">Garage</option>
+            <option value="BUREAU">Bureau</option>
+          </select>
+        </div>
+
+        <div class="searchbar__field">
+          <label>💰 {{ activeTab === 'vac' ? 'Budget/nuit' : 'Budget/mois' }}</label>
+          <select [(ngModel)]="filters.prixMax">
+            <option value="">{{ 'search.indifferent' | translate }}</option>
+            <option *ngIf="activeTab === 'vac'" value="150">≤ 150 TND</option>
+            <option *ngIf="activeTab === 'vac'" value="300">≤ 300 TND</option>
+            <option *ngIf="activeTab === 'vac'" value="500">≤ 500 TND</option>
+            <option *ngIf="activeTab !== 'vac'" value="800">≤ 800 TND</option>
+            <option *ngIf="activeTab !== 'vac'" value="1500">≤ 1500 TND</option>
+            <option *ngIf="activeTab !== 'vac'" value="3000">≤ 3000 TND</option>
+          </select>
+        </div>
+
+        <div class="searchbar__field" *ngIf="activeTab === 'vac'">
+          <label>🏊 {{ 'search.pool' | translate }}</label>
+          <select [(ngModel)]="filters.piscine">
+            <option value="">{{ 'search.indifferent' | translate }}</option>
+            <option value="true">{{ 'search.yes' | translate }}</option>
+            <option value="false">{{ 'search.no' | translate }}</option>
+          </select>
+        </div>
+
+        <button class="searchbar__btn" (click)="doSearch()">
+          🔍 {{ 'search.btn' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTINGS -->
+  <section class="listings" id="listings">
+    <div class="listings__inner">
+      <div class="listings__head">
+        <div>
+          <div class="eyebrow">{{ 'listings.eyebrow' | translate }}</div>
+          <h2 class="sec-title">
+            {{ 'listings.title' | translate }}
+            <em>{{ 'listings.titleEm' | translate }}</em>
+          </h2>
+        </div>
+        <a routerLink="/biens" class="listings__see-all">
+          {{ 'listings.seeAll' | translate }}
+        </a>
+      </div>
+
+      <div *ngIf="loading" class="listings__loader">
+        <div class="spinner"></div>
+      </div>
+
+      <div class="listings__grid" *ngIf="!loading">
+        <div *ngIf="biens.length === 0" class="listings__empty">
+          <span>🏠</span>
+          <p>Aucun bien disponible pour le moment</p>
+        </div>
+
+        <div class="bien-card" *ngFor="let b of biens"
+             [routerLink]="['/biens', b.id]">
+          <div class="bien-card__img">
+            <img *ngIf="b.images && b.images.length > 0"
+                 [src]="b.images[0]" [alt]="b.titre" loading="lazy">
+            <div *ngIf="!b.images || b.images.length === 0"
+                 class="bien-card__no-img">🏠</div>
+            <span class="bien-card__badge"
+                  [class.badge--hot]="b.featured"
+                  [class.badge--new]="!b.featured">
+              {{ b.featured ? '🔥 Featured' : '✅ Disponible' }}
+            </span>
+            <span *ngIf="b.piscine" class="bien-card__pool">
+              🏊 {{ 'biens.pool' | translate }}
+            </span>
+            <span *ngIf="b.rating" class="bien-card__rating">
+              ⭐ {{ b.rating }}
+            </span>
+            <div class="bien-card__fav"
+     (click)="$event.stopPropagation()">
+  <app-favori-btn [bienId]="b.id"></app-favori-btn>
+</div>
+          </div>
+          <div class="bien-card__body">
+            <h3 class="bien-card__title">{{ b.titre }}</h3>
+            <p class="bien-card__loc">📍 {{ b.zone }}</p>
+            <div class="bien-card__tags">
+              <span *ngIf="b.chambres">🛏 {{ b.chambres }} {{ 'biens.beds' | translate }}</span>
+              <span *ngIf="b.vueMer">🌊 {{ 'biens.seaView' | translate }}</span>
+              <span *ngIf="b.wifi">📡 WiFi</span>
+              <span *ngIf="b.parking">🅿</span>
+            </div>
+            <div class="bien-card__foot">
+              <div>
+                <div class="bien-card__from">{{ 'listings.from' | translate }}</div>
+                <div class="bien-card__price">
+                  {{ b.prix }} TND
+                  <small>{{ getUnit(b.typeLocation) | translate }}</small>
+                </div>
+              </div>
+              <button class="bien-card__book"
+                      (click)="$event.stopPropagation(); bookNow(b)">
+                {{ 'listings.book' | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

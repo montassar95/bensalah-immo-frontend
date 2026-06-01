@@ -1,12 +1,18 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { LangService } from './core/services/lang.service';
 
 @Component({
   selector: 'app-root',
+  standalone: true,
   imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  template: `<router-outlet></router-outlet>`
 })
-export class App {
-  protected readonly title = signal('bensalah-immo');
+export class App implements OnInit {
+
+  constructor(private langService: LangService) {}
+
+  ngOnInit(): void {
+    this.langService.init();
+  }
 }

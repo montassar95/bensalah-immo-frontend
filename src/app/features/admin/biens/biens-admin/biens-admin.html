@@ -1,0 +1,346 @@
+ <div>
+
+      <!-- Header -->
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h5 class="fw-bold mb-0" style="color:#0b3d52;">Gestion des biens</h5>
+          <p class="text-muted small mb-0">{{ biens.length }} bien(s) au total</p>
+        </div>
+        <button class="btn text-white fw-semibold"
+                style="background:linear-gradient(135deg,#1a7fa0,#0b3d52);
+                       border-radius:8px;font-size:.8rem;"
+                (click)="openForm()">
+          + Ajouter un bien
+        </button>
+      </div>
+
+      <!-- Liste -->
+      <div class="card border-0"
+           style="border-radius:12px;
+                  box-shadow:0 2px 12px rgba(12,31,40,.08);">
+        <div class="card-body p-0">
+
+          <div *ngIf="loading" class="text-center py-5">
+            <div class="spinner-border" style="color:#1a7fa0;"></div>
+          </div>
+
+          <div *ngIf="!loading && biens.length === 0"
+               class="text-center py-5 text-muted">
+            <div style="font-size:2.5rem;">🏠</div>
+            <p class="mt-2 small">Aucun bien pour le moment</p>
+          </div>
+
+          <div class="table-responsive" *ngIf="!loading && biens.length > 0">
+            <table class="table mb-0" style="font-size:.8rem;">
+              <thead style="background:#f5ede0;">
+                <tr>
+                  <th class="px-4 py-3 fw-semibold"
+                      style="color:#5a7a89;border:none;">Photo</th>
+                  <th class="py-3 fw-semibold"
+                      style="color:#5a7a89;border:none;">Bien</th>
+                  <th class="py-3 fw-semibold"
+                      style="color:#5a7a89;border:none;">Type</th>
+                  <th class="py-3 fw-semibold"
+                      style="color:#5a7a89;border:none;">Prix</th>
+                  <th class="py-3 fw-semibold"
+                      style="color:#5a7a89;border:none;">Statut</th>
+                  <th class="py-3 fw-semibold"
+                      style="color:#5a7a89;border:none;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let b of biens"
+                    style="border-bottom:1px solid #f0e8d8;">
+                  <!-- Photo -->
+                  <td class="px-4 py-3">
+                    <img *ngIf="b.images && b.images.length > 0"
+                         [src]="b.images[0]" alt=""
+                         style="width:56px;height:42px;
+                                object-fit:cover;border-radius:6px;">
+                    <div *ngIf="!b.images || b.images.length === 0"
+                         class="d-flex align-items-center justify-content-center"
+                         style="width:56px;height:42px;
+                                background:#f0e8d8;border-radius:6px;
+                                font-size:1.2rem;">
+                      🏠
+                    </div>
+                  </td>
+                  <!-- Info -->
+                  <td class="py-3">
+                    <div class="fw-semibold" style="color:#0c1f28;">
+                      {{ b.titre }}
+                    </div>
+                    <div style="color:#5a7a89;font-size:.72rem;">
+                      📍 {{ b.zone }}
+                    </div>
+                    <span *ngIf="b.featured"
+                          class="badge"
+                          style="background:#e8a830;
+                                 font-size:.55rem;color:#fff;">
+                      ⭐ Featured
+                    </span>
+                    <span *ngIf="b.piscine"
+                          class="badge ms-1"
+                          style="background:#1a7fa0;
+                                 font-size:.55rem;color:#fff;">
+                      🏊 Piscine
+                    </span>
+                  </td>
+                  <!-- Type -->
+                  <td class="py-3">
+                    <span class="badge"
+                          [style.background]="getTypeColor(b.typeLocation)"
+                          style="font-size:.62rem;color:#fff;">
+                      {{ b.typeLocation }}
+                    </span>
+                    <div style="color:#5a7a89;font-size:.7rem;margin-top:2px;">
+                      {{ b.typeBien }}
+                    </div>
+                  </td>
+                  <!-- Prix -->
+                  <td class="py-3">
+                    <div class="fw-bold" style="color:#1a7fa0;">
+                      {{ b.prix }} {{ b.devise }}
+                    </div>
+                  </td>
+                  <!-- Statut -->
+                  <td class="py-3">
+                    <span class="badge rounded-pill"
+                          [style.background]="getStatutColor(b.statut)"
+                          style="font-size:.62rem;color:#fff;">
+                      {{ b.statut }}
+                    </span>
+                  </td>
+                  <!-- Actions -->
+                  <td class="py-3">
+                    <div class="d-flex gap-2">
+                      <button class="btn btn-sm"
+                              style="background:#e8f4f9;color:#1a7fa0;
+                                     font-size:.7rem;"
+                              (click)="editBien(b)">
+                        ✏️ Modifier
+                      </button>
+                      <button class="btn btn-sm"
+                              style="background:#fde8e8;color:#c0392b;
+                                     font-size:.7rem;"
+                              (click)="deleteBien(b.id)">
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL FORMULAIRE -->
+      <div *ngIf="showForm"
+           class="position-fixed top-0 start-0 w-100 h-100 d-flex
+                  align-items-start justify-content-center"
+           style="background:rgba(0,0,0,.5);z-index:9999;
+                  overflow-y:auto;padding:2rem 1rem;">
+        <div class="card border-0 w-100"
+             style="max-width:700px;border-radius:16px;
+                    margin:auto;">
+          <div class="card-header border-0 d-flex
+                      align-items-center justify-content-between p-4"
+               style="background:linear-gradient(135deg,#0b3d52,#1a7fa0);
+                      border-radius:16px 16px 0 0;">
+            <h6 class="mb-0 text-white fw-bold">
+              {{ editMode ? '✏️ Modifier le bien' : '+ Ajouter un bien' }}
+            </h6>
+            <button class="btn btn-sm text-white"
+                    style="background:rgba(255,255,255,.15);"
+                    (click)="closeForm()">✕</button>
+          </div>
+          <div class="card-body p-4">
+
+            <!-- Titre -->
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Titre *</label>
+              <input type="text" class="form-control"
+                     [(ngModel)]="form.titre"
+                     placeholder="Ex: Villa Oasis — Houmt Souk">
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Description</label>
+              <textarea class="form-control" rows="3"
+                        [(ngModel)]="form.description"
+                        placeholder="Description du bien..."></textarea>
+            </div>
+
+            <!-- Type Bien + Location -->
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Type de bien *</label>
+                <select class="form-select" [(ngModel)]="form.typeBien">
+                  <option value="VILLA">Villa</option>
+                  <option value="APPARTEMENT">Appartement</option>
+                  <option value="DAR">Dar</option>
+                  <option value="STUDIO">Studio</option>
+                  <option value="LOCAL_COMMERCIAL">Local commercial</option>
+                  <option value="GARAGE">Garage</option>
+                  <option value="BUREAU">Bureau</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Type de location *</label>
+                <select class="form-select" [(ngModel)]="form.typeLocation">
+                  <option value="VACANCES">Vacances</option>
+                  <option value="LONG_SEJOUR">Long séjour</option>
+                  <option value="COMMERCIAL">Commercial</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Zone + Adresse -->
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Zone</label>
+                <select class="form-select" [(ngModel)]="form.zone">
+                  <option value="Houmt Souk">Houmt Souk</option>
+                  <option value="Midoun">Midoun</option>
+                  <option value="Sidi Mahres">Sidi Mahres</option>
+                  <option value="Aghir">Aghir</option>
+                  <option value="Erriadh">Erriadh</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Adresse</label>
+                <input type="text" class="form-control"
+                       [(ngModel)]="form.adresse"
+                       placeholder="Rue, quartier...">
+              </div>
+            </div>
+
+            <!-- Prix + Chambres + Surface -->
+            <div class="row g-3 mb-3">
+              <div class="col-4">
+                <label class="form-label small fw-semibold">Prix (TND) *</label>
+                <input type="number" class="form-control"
+                       [(ngModel)]="form.prix"
+                       placeholder="250">
+              </div>
+              <div class="col-4">
+                <label class="form-label small fw-semibold">Chambres</label>
+                <input type="number" class="form-control"
+                       [(ngModel)]="form.chambres"
+                       placeholder="4">
+              </div>
+              <div class="col-4">
+                <label class="form-label small fw-semibold">Surface (m²)</label>
+                <input type="number" class="form-control"
+                       [(ngModel)]="form.surface"
+                       placeholder="200">
+              </div>
+            </div>
+
+            <!-- Équipements -->
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Équipements</label>
+              <div class="d-flex flex-wrap gap-2">
+                <div *ngFor="let eq of equipements"
+                     class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox"
+                         [id]="eq.key"
+                         [(ngModel)]="form[eq.key]">
+                  <label class="form-check-label small"
+                         [for]="eq.key">
+                    {{ eq.label }}
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Featured -->
+            <div class="mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox"
+                       id="featured"
+                       [(ngModel)]="form.featured">
+                <label class="form-check-label small fw-semibold"
+                       for="featured">
+                  ⭐ Mettre en avant (Featured)
+                </label>
+              </div>
+            </div>
+
+            <!-- Videos YouTube -->
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">
+                Liens YouTube (un par ligne)
+              </label>
+              <textarea class="form-control" rows="2"
+                        [(ngModel)]="videoUrlsText"
+                        placeholder="https://youtube.com/watch?v=..."></textarea>
+            </div>
+
+            <!-- Images -->
+           <!-- Images -->
+<div class="mb-4">
+  <label class="form-label small fw-semibold">
+    Photos du bien
+    <span class="text-muted" style="font-weight:400;">
+      (plusieurs photos autorisées)
+    </span>
+  </label>
+  
+  <input type="file"
+         class="form-control mb-2"
+         multiple accept="image/*"
+         (change)="onFilesSelected($event)">
+
+  <!-- Previews -->
+  <div *ngIf="imagePreviews.length > 0"
+       class="d-flex flex-wrap gap-2 mt-2">
+    <div *ngFor="let p of imagePreviews; let i = index"
+         class="position-relative">
+      <img [src]="p"
+           style="width:80px;height:60px;object-fit:cover;
+                  border-radius:8px;border:2px solid #e8f4f9;">
+      <button (click)="removeFile(i)"
+              class="position-absolute"
+              style="top:-6px;right:-6px;width:18px;height:18px;
+                     border-radius:50%;background:#c0392b;
+                     color:#fff;border:none;font-size:.65rem;
+                     display:flex;align-items:center;
+                     justify-content:center;cursor:pointer;
+                     line-height:1;padding:0;">
+        ×
+      </button>
+    </div>
+  </div>
+
+  <small class="text-muted" style="font-size:.7rem;">
+    {{ selectedFiles.length }} photo(s) sélectionnée(s)
+  </small>
+</div>
+
+            <!-- Boutons -->
+            <div class="d-flex gap-2 justify-content-end">
+              <button class="btn"
+                      style="background:#f5ede0;color:#5a7a89;
+                             font-size:.8rem;"
+                      (click)="closeForm()">
+                Annuler
+              </button>
+              <button class="btn text-white fw-semibold"
+                      style="background:linear-gradient(135deg,#1a7fa0,#0b3d52);
+                             font-size:.8rem;"
+                      (click)="saveBien()"
+                      [disabled]="saving">
+                <span *ngIf="saving"
+                      class="spinner-border spinner-border-sm me-2"></span>
+                {{ saving ? 'Enregistrement...' : (editMode ? 'Modifier' : 'Ajouter') }}
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
